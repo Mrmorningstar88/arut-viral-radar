@@ -1,7 +1,7 @@
 # yoomp.com: YOOMP Group
 
 Website of YOOMP LTD (company number 17628148, 124–128 City Road, London), the venture studio behind
-[Freekonomist](https://freekonomist.com), [Brainax](https://brainax.io) and [Perpetuas Club](https://perpetuas.io).
+[Freekonomist](https://freekonomist.com) and [Brainax](https://brainax.io).
 
 A fully static Next.js site: no database, no API keys, no background jobs.
 

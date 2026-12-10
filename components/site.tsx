@@ -10,7 +10,6 @@ type Vars = React.CSSProperties & Record<`--${string}`, string>;
 const SIZE: Record<string, [number, number]> = {
   "/3d/freekonomist.webp": [580, 720],
   "/3d/brainax.webp": [720, 572],
-  "/3d/perpetuas.webp": [544, 720],
   "/3d/online.webp": [720, 467],
   "/3d/physical.webp": [720, 681],
 };
@@ -64,7 +63,7 @@ export function Site({ t }: { t: Content }) {
       </header>
 
       <main id="main">
-        {/* Hero: the chrome infinity, headline, the three brands under it */}
+        {/* Hero: the chrome infinity, headline, the brands under it */}
         <section className="hero">
           <div className="hero-glow" aria-hidden />
           <p className="eyebrow">{ru ? "YOOMP Group · Венчурная студия · Лондон" : "YOOMP Group · Venture studio · London"}</p>
