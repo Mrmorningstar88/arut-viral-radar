@@ -15,4 +15,4 @@ export function buildMetadata(t: Content): Metadata {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#070914", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#060607", colorScheme: "dark" };
