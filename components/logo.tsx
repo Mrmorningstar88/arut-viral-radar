@@ -1,11 +1,26 @@
-// YOOMP mark "Лесенка": three rising bars, orange, pink and violet, with a play triangle.
+import { useId } from "react";
+
+// YOOMP Group mark: a chrome infinity loop.
 export function LogoMark({ className = "" }: { className?: string }) {
+  const id = useId().replace(/:/g, "");
   return (
-    <svg viewBox="0 0 130 130" className={className} aria-hidden focusable="false">
-      <rect x="10" y="62" width="30" height="56" rx="9" fill="#ffa94d" />
-      <rect x="50" y="38" width="30" height="80" rx="9" fill="#f06595" />
-      <rect x="90" y="10" width="30" height="108" rx="9" fill="#7048e8" />
-      <path d="M100 54 L112 62 L100 70 Z" fill="#fff" />
+    <svg viewBox="0 0 64 64" className={className} aria-hidden focusable="false">
+      <defs>
+        <linearGradient id={`c${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset=".42" stopColor="#c9ccd4" />
+          <stop offset=".5" stopColor="#5b5f69" />
+          <stop offset=".62" stopColor="#e9ebf0" />
+          <stop offset="1" stopColor="#9aa0ab" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M32 32 C 21 16, 6 18, 6 32 C 6 46, 21 48, 32 32 C 43 16, 58 18, 58 32 C 58 46, 43 48, 32 32 Z"
+        fill="none"
+        stroke={`url(#c${id})`}
+        strokeWidth="7.5"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

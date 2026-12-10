@@ -2,10 +2,37 @@ import Link from "next/link";
 import Image from "next/image";
 import { EMAIL, MAP_URL, type Content } from "@/lib/content";
 import { LogoMark } from "./logo";
-import { Stars } from "./sky";
 
 const mail = `mailto:${EMAIL}`;
 type Vars = React.CSSProperties & Record<`--${string}`, string>;
+
+// Pixel sizes of the rendered chrome icons in public/3d.
+const SIZE: Record<string, [number, number]> = {
+  "/3d/freekonomist.webp": [580, 720],
+  "/3d/brainax.webp": [720, 572],
+  "/3d/perpetuas.webp": [544, 720],
+  "/3d/online.webp": [720, 467],
+  "/3d/physical.webp": [720, 681],
+};
+
+function Arrow() {
+  return (
+    <svg viewBox="0 0 12 12" aria-hidden className="arrow">
+      <path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Wordmark() {
+  return (
+    <span className="wordmark">
+      <LogoMark className="wordmark-mark" />
+      <span className="wordmark-text">
+        YOOMP<span>group</span>
+      </span>
+    </span>
+  );
+}
 
 export function Site({ t }: { t: Content }) {
   const brands = t.brandList;
@@ -17,11 +44,8 @@ export function Site({ t }: { t: Content }) {
       </a>
 
       <header className="top">
-        <Link href={ru ? "/ru" : "/"} className="brand" aria-label="YOOMP Group">
-          <LogoMark className="brand-mark" />
-          <span className="brand-word">
-            yoomp<span className="brand-group">group</span>
-          </span>
+        <Link href={ru ? "/ru" : "/"} aria-label="YOOMP Group">
+          <Wordmark />
         </Link>
         <nav className="pill-nav" aria-label={ru ? "Разделы" : "Sections"}>
           <a href="#brands">{t.nav.brands}</a>
@@ -33,66 +57,38 @@ export function Site({ t }: { t: Content }) {
           <Link className="lang" href={t.nav.switchHref} hrefLang={ru ? "en" : "ru"} aria-label={t.nav.switchLabel}>
             {t.nav.switchTo}
           </Link>
-          <a className="btn btn-light btn-sm" href={mail}>
+          <a className="btn btn-chrome btn-sm" href={mail}>
             {t.nav.contact}
           </a>
         </div>
       </header>
 
       <main id="main">
-        {/* Hero: the logo as a 3D object over a planet horizon, brands orbiting it */}
+        {/* Hero: the chrome infinity, headline, the three brands under it */}
         <section className="hero">
-          <Stars count={180} seed={11} />
-          <div className="horizon" aria-hidden />
-          <div className="hero-stage" aria-hidden>
-            <Image className="hero-ladder" src="/3d/yoomp.webp" alt="" width={900} height={810} priority />
-            <Image className="orbit-icon oi-1" src={brands[0].icon} alt="" width={180} height={172} />
-            <Image className="orbit-icon oi-2" src={brands[1].icon} alt="" width={130} height={184} />
-            <Image className="orbit-icon oi-3" src={brands[2].icon} alt="" width={220} height={119} />
+          <div className="hero-glow" aria-hidden />
+          <p className="eyebrow">{ru ? "YOOMP Group · Венчурная студия · Лондон" : "YOOMP Group · Venture studio · London"}</p>
+          <Image className="hero-mark" src="/3d/yoomp.webp" alt="" width={1200} height={634} priority sizes="(max-width: 700px) 86vw, 620px" />
+          <h1 className="chrome-text">{t.hero.title}</h1>
+          <p className="lead">{t.hero.lead}</p>
+          <div className="actions">
+            <a className="btn btn-chrome" href="#brands">
+              {t.hero.primary}
+            </a>
+            <a className="btn btn-ghost" href={mail}>
+              {t.hero.secondary}
+            </a>
           </div>
-          <div className="hero-copy">
-            <h1>{t.hero.title}</h1>
-            <p className="lead">{t.hero.lead}</p>
-            <div className="actions">
-              <a className="btn btn-light" href="#brands">
-                {t.hero.primary}
-              </a>
-              <a className="btn btn-ghost" href={mail}>
-                {t.hero.secondary}
-              </a>
-            </div>
-          </div>
-          <div className="hero-foot">
-            <span className="scroll-hint">
-              <svg viewBox="0 0 12 16" aria-hidden>
-                <path d="M6 1v13M1 9l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              {t.scrollHint}
-            </span>
-            <span className="live">
-              <span className="live-dot" aria-hidden />
-              {t.liveCount}
-            </span>
-          </div>
-        </section>
-
-        {/* Directions: online now, physical next */}
-        <section className="section wrap" aria-labelledby="dir-title">
-          <div className="section-head">
-            <h2 id="dir-title">{t.directions.title}</h2>
-            <p>{t.directions.lead}</p>
-          </div>
-          <ul className="directions">
-            {t.directions.items.map((d) => (
-              <li key={d.id} className={`direction ${d.soon ? "is-soon" : ""}`}>
-                <div className="direction-art">
-                  <Image src={`/3d/${d.id}.webp`} alt="" width={900} height={800} sizes="(max-width: 800px) 70vw, 30vw" />
-                </div>
-                <div className="direction-body">
-                  <p className={`status ${d.soon ? "status-soon" : "status-live"}`}>{d.status}</p>
-                  <h3>{d.name}</h3>
-                  <p>{d.text}</p>
-                </div>
+          <ul className="hero-brands" aria-label={t.hero.ladderLabel}>
+            {brands.map((b) => (
+              <li key={b.id}>
+                <a href={`#${b.id}`}>
+                  <Image src={b.icon} alt="" width={SIZE[b.icon][0]} height={SIZE[b.icon][1]} sizes="48px" />
+                  <span>
+                    <strong>{b.name}</strong>
+                    <small>{b.line}</small>
+                  </span>
+                </a>
               </li>
             ))}
           </ul>
@@ -101,22 +97,25 @@ export function Site({ t }: { t: Content }) {
         {/* Brands */}
         <section id="brands" className="section wrap" aria-labelledby="brands-title">
           <div className="section-head">
-            <h2 id="brands-title">{t.brands.title}</h2>
+            <p className="kicker">01 · {t.nav.brands}</p>
+            <h2 id="brands-title" className="chrome-text">
+              {t.brands.title}
+            </h2>
             <p>{t.brands.lead}</p>
           </div>
           <ul className="brand-list">
             {brands.map((b, i) => (
-              <li key={b.id} className="brand-item" style={{ "--c": b.color } as Vars}>
+              <li key={b.id} id={b.id} className="brand-card" style={{ "--c": b.color } as Vars}>
                 <div className="brand-art">
-                  <div className="glow" aria-hidden />
-                  <Image src={b.icon} alt={`${b.name} 3D mark`} width={900} height={900} sizes="(max-width: 800px) 70vw, 34vw" />
+                  <span className="brand-index" aria-hidden>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <Image src={b.icon} alt={`${b.name} logo`} width={SIZE[b.icon][0]} height={SIZE[b.icon][1]} sizes="(max-width: 860px) 56vw, 300px" />
                 </div>
                 <div className="brand-body">
-                  <p className="brand-meta">
-                    <span className="count">
-                      {String(i + 1).padStart(2, "0")} / {String(brands.length).padStart(2, "0")}
-                    </span>
-                    <span className="role">{b.role}</span>
+                  <p className="brand-role">
+                    <span className="dot" aria-hidden />
+                    {b.role} · {b.domain}
                   </p>
                   <h3>{b.name}</h3>
                   <p className="brand-line">{b.line}</p>
@@ -126,11 +125,9 @@ export function Site({ t }: { t: Content }) {
                       <li key={f}>{f}</li>
                     ))}
                   </ul>
-                  <a className="btn btn-ghost visit" href={b.url} target="_blank" rel="noopener">
+                  <a className="btn btn-ghost" href={b.url} target="_blank" rel="noopener">
                     {b.visit}
-                    <svg viewBox="0 0 12 12" aria-hidden>
-                      <path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <Arrow />
                   </a>
                 </div>
               </li>
@@ -139,53 +136,73 @@ export function Site({ t }: { t: Content }) {
         </section>
 
         {/* How the brands feed each other */}
-        <section className="section wrap fly-section" aria-labelledby="fly-title">
+        <section className="section wrap" aria-labelledby="fly-title">
           <div className="section-head">
-            <h2 id="fly-title">{t.flywheel.title}</h2>
+            <p className="kicker">02 · {ru ? "Связка" : "Flywheel"}</p>
+            <h2 id="fly-title" className="chrome-text">
+              {t.flywheel.title}
+            </h2>
             <p>{t.flywheel.lead}</p>
           </div>
-          <div className="fly">
-            <div className="orbit" aria-hidden>
-              <svg viewBox="0 0 400 400" className="orbit-ring">
-                <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.16)" strokeDasharray="2 7" strokeWidth="2" />
-                <circle cx="200" cy="200" r="96" fill="none" stroke="rgba(255,255,255,.07)" strokeWidth="1" />
-              </svg>
-              <LogoMark className="orbit-core" />
-              {brands.map((b, i) => (
-                <Image key={b.id} className={`orbit-node on-${i + 1}`} src={b.icon} alt="" width={200} height={200} />
-              ))}
-            </div>
-            <ol className="fly-list">
-              {t.flywheel.links.map((l) => {
-                const from = brands.find((b) => b.name === l.from)!;
-                const to = brands.find((b) => b.name === l.to)!;
-                return (
-                  <li key={l.from}>
-                    <p className="fly-route">
-                      <span style={{ "--c": from.color } as Vars}>{from.name}</span>
-                      <svg viewBox="0 0 40 12" aria-hidden>
-                        <path d="M0 6h36M31 1l6 5-6 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      <span style={{ "--c": to.color } as Vars}>{to.name}</span>
-                    </p>
-                    <p>{l.text}</p>
-                  </li>
-                );
-              })}
-            </ol>
+          <ol className="fly">
+            {t.flywheel.links.map((l) => {
+              const from = brands.find((b) => b.name === l.from)!;
+              const to = brands.find((b) => b.name === l.to)!;
+              return (
+                <li key={l.from} className="panel">
+                  <p className="fly-route">
+                    <span style={{ "--c": from.color } as Vars}>{from.name}</span>
+                    <svg viewBox="0 0 40 12" aria-hidden>
+                      <path d="M0 6h36M31 1l6 5-6 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span style={{ "--c": to.color } as Vars}>{to.name}</span>
+                  </p>
+                  <p>{l.text}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        {/* Directions: online now, physical next */}
+        <section className="section wrap" aria-labelledby="dir-title">
+          <div className="section-head">
+            <p className="kicker">03 · {ru ? "Направления" : "Directions"}</p>
+            <h2 id="dir-title" className="chrome-text">
+              {t.directions.title}
+            </h2>
+            <p>{t.directions.lead}</p>
           </div>
+          <ul className="directions">
+            {t.directions.items.map((d) => {
+              const src = `/3d/${d.id}.webp`;
+              return (
+                <li key={d.id} className="panel direction">
+                  <Image src={src} alt="" width={SIZE[src][0]} height={SIZE[src][1]} sizes="(max-width: 860px) 50vw, 240px" />
+                  <div>
+                    <p className={`status ${d.soon ? "status-soon" : "status-live"}`}>{d.status}</p>
+                    <h3>{d.name}</h3>
+                    <p>{d.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         {/* Process */}
         <section id="how" className="section wrap" aria-labelledby="how-title">
           <div className="section-head">
-            <h2 id="how-title">{t.how.title}</h2>
+            <p className="kicker">04 · {t.nav.how}</p>
+            <h2 id="how-title" className="chrome-text">
+              {t.how.title}
+            </h2>
           </div>
           <ol className="how">
             {t.how.steps.map((s, i) => (
-              <li key={s.title}>
-                <span className="how-n" aria-hidden>
-                  {i + 1}
+              <li key={s.title} className="panel">
+                <span className="how-n chrome-text" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
@@ -196,8 +213,10 @@ export function Site({ t }: { t: Content }) {
 
         {/* Vision */}
         <section id="vision" className="section wrap vision" aria-labelledby="vision-title">
-          <h2 id="vision-title" className="vision-title">{t.vision.title}</h2>
-          <p className="vision-statement">{t.vision.statement}</p>
+          <p className="kicker" id="vision-title">
+            05 · {t.vision.title}
+          </p>
+          <p className="vision-statement chrome-text">{t.vision.statement}</p>
           <ul className="vision-points">
             {t.vision.points.map((p) => (
               <li key={p.title}>
@@ -210,14 +229,16 @@ export function Site({ t }: { t: Content }) {
 
         {/* Company and address */}
         <section id="company" className="section wrap" aria-labelledby="company-title">
-          <div className="office">
-            <div className="office-city">
-              <Stars count={60} seed={3} />
-              <h2 id="company-title">{t.office.title}</h2>
-              <p className="city">{t.office.city}</p>
+          <div className="office panel">
+            <div>
+              <p className="kicker">06 · {t.office.title}</p>
+              <h2 id="company-title" className="city chrome-text">
+                {t.office.city}
+              </h2>
               <address>{t.company.rows[2].value}</address>
               <a className="btn btn-ghost" href={MAP_URL} target="_blank" rel="noopener">
                 {t.office.mapLabel}
+                <Arrow />
               </a>
             </div>
             <div className="office-legal">
@@ -236,27 +257,21 @@ export function Site({ t }: { t: Content }) {
         </section>
 
         {/* Contact */}
-        <section className="contact" aria-labelledby="contact-title">
-          <Stars count={90} seed={21} />
-          <div className="horizon" aria-hidden />
-          <div className="wrap contact-in">
-            <h2 id="contact-title">{t.contact.title}</h2>
-            <p>{t.contact.lead}</p>
-            <a className="btn btn-light btn-lg" href={mail}>
-              {t.contact.cta}
-            </a>
-          </div>
+        <section className="contact wrap" aria-labelledby="contact-title">
+          <LogoMark className="contact-mark" />
+          <h2 id="contact-title" className="chrome-text">
+            {t.contact.title}
+          </h2>
+          <p>{t.contact.lead}</p>
+          <a className="btn btn-chrome btn-lg" href={mail}>
+            {t.contact.cta}
+          </a>
         </section>
       </main>
 
       <footer className="foot">
         <div className="wrap foot-in">
-          <span className="brand">
-            <LogoMark className="brand-mark" />
-            <span className="brand-word">
-              yoomp<span className="brand-group">group</span>
-            </span>
-          </span>
+          <Wordmark />
           <p>
             © 2026 YOOMP LTD. {t.footer.rights} {t.company.rows[1].label} {t.company.rows[1].value}. {t.company.rows[2].value}.
           </p>
