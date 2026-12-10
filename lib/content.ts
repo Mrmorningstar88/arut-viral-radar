@@ -1,10 +1,10 @@
 // All copy for yoomp.com in one place. EN is the main site (UK company), RU mirrors it.
-// Brand facts come from the brands' own sites (brainax.io, perpetuas.io, freekonomist.com).
+// Brand facts come from the brands' own sites (brainax.io, freekonomist.com).
 
 export type Locale = "en" | "ru";
 
 export type Brand = {
-  id: "freekonomist" | "brainax" | "perpetuas";
+  id: "freekonomist" | "brainax";
   icon: string;
   name: string;
   url: string;
@@ -51,7 +51,6 @@ const LEGAL = {
 const brandBase = {
   freekonomist: { id: "freekonomist", icon: "/3d/freekonomist.webp", name: "Freekonomist", url: "https://freekonomist.com", domain: "freekonomist.com", color: "#ffa94d", ink: "#161a2e" },
   brainax: { id: "brainax", icon: "/3d/brainax.webp", name: "Brainax", url: "https://brainax.io", domain: "brainax.io", color: "#f06595", ink: "#161a2e" },
-  perpetuas: { id: "perpetuas", icon: "/3d/perpetuas.webp", name: "Perpetuas Club", url: "https://perpetuas.io", domain: "perpetuas.io", color: "#7048e8", ink: "#ffffff" },
 } as const;
 
 export const en: Content = {
@@ -60,7 +59,7 @@ export const en: Content = {
   meta: {
     title: "YOOMP Group — a London venture studio",
     description:
-      "YOOMP builds and runs its own brands: Freekonomist, Brainax and Perpetuas Club. One audience, three steps: read the market, learn the skill, get rewarded for trading.",
+      "YOOMP builds and runs its own brands: Freekonomist and Brainax. One audience, two steps: understand the market, then learn the skill.",
   },
   nav: { brands: "Brands", how: "How we build", company: "Company", contact: "Contact us", switchTo: "RU", switchHref: "/ru", switchLabel: "Русская версия" },
   hero: {
@@ -71,7 +70,7 @@ export const en: Content = {
     ladderLabel: "Our brands, from first read to daily habit",
   },
   brands: {
-    title: "Three brands live. More on the way.",
+    title: "Two brands live. More on the way.",
     lead: "Each one solves a single problem for people who want to understand money. Together they form a path.",
     next: {
       name: "Physical products",
@@ -80,12 +79,11 @@ export const en: Content = {
     },
   },
   flywheel: {
-    title: "One audience, three steps",
-    lead: "A reader who starts with the news finds a lesson, then a reason to trade with discipline. Every brand sends people to the next one.",
+    title: "One audience, two steps",
+    lead: "A reader who starts with the news finds a lesson, then comes back to read the market with new eyes. Each brand sends people to the other.",
     links: [
       { from: "Freekonomist", to: "Brainax", text: "Readers who want to go deeper get free Brainax lessons on trading and AI." },
-      { from: "Brainax", to: "Perpetuas Club", text: "Stars earned in lessons turn into Perpetuas Club points and prizes." },
-      { from: "Perpetuas Club", to: "Freekonomist", text: "Club trading data powers Freekonomist's public ranking of trading bloggers." },
+      { from: "Brainax", to: "Freekonomist", text: "After a lesson, Freekonomist keeps students on top of the market every day in plain words." },
     ],
   },
   how: {
@@ -101,7 +99,7 @@ export const en: Content = {
     title: "Two directions",
     lead: "We started online, where a brand can reach millions in a year. Physical products are next.",
     items: [
-      { id: "online", name: "Online products", status: "3 brands live", text: "Media, education and fintech for people who want to understand money.", soon: false },
+      { id: "online", name: "Online products", status: "2 brands live", text: "Media and education for people who want to understand money.", soon: false },
       { id: "physical", name: "Physical products", status: "Coming soon", text: "Goods for the same audience, launched with the same playbook and the same community.", soon: true },
     ],
   },
@@ -116,7 +114,7 @@ export const en: Content = {
   },
   office: { title: "Where we are", city: "London", mapLabel: "Open in Google Maps" },
   scrollHint: "Scroll to explore",
-  liveCount: "3 brands live, 1 coming",
+  liveCount: "2 brands live, 1 coming",
   company: {
     title: "The company",
     lead: "YOOMP is a private company registered in England and Wales. It owns and operates every brand on this page.",
@@ -149,14 +147,6 @@ export const en: Content = {
       facts: ["23 courses from zero", "First lesson without signup", "Streaks, points and rewards"],
       visit: "Visit brainax.io",
     },
-    {
-      ...brandBase.perpetuas,
-      role: "Trade",
-      line: "The club on the trader's side",
-      about: "A rewards club for crypto and Forex traders. Every trade earns points for USDT and prizes. Money stays on the trader's own exchange.",
-      facts: ["Works across exchanges and brokers", "Free to join", "Never holds member funds"],
-      visit: "Visit perpetuas.io",
-    },
   ],
 };
 
@@ -166,7 +156,7 @@ export const ru: Content = {
   meta: {
     title: "YOOMP Group — венчурная студия из Лондона",
     description:
-      "YOOMP создаёт и ведёт собственные бренды: Freekonomist, Brainax и Perpetuas Club. Одна аудитория, три шага: понять рынок, научиться, получать награды за торговлю.",
+      "YOOMP создаёт и ведёт собственные бренды: Freekonomist и Brainax. Одна аудитория, два шага: понять рынок, а потом научиться.",
   },
   nav: { brands: "Бренды", how: "Как строим", company: "Компания", contact: "Написать нам", switchTo: "EN", switchHref: "/", switchLabel: "English version" },
   hero: {
@@ -177,7 +167,7 @@ export const ru: Content = {
     ladderLabel: "Наши бренды: от первого прочтения до ежедневной привычки",
   },
   brands: {
-    title: "Три бренда работают. Следующие в пути.",
+    title: "Два бренда работают. Следующие в пути.",
     lead: "Каждый решает одну задачу для людей, которые хотят понимать деньги. Вместе они складываются в путь.",
     next: {
       name: "Физические продукты",
@@ -186,12 +176,11 @@ export const ru: Content = {
     },
   },
   flywheel: {
-    title: "Одна аудитория, три шага",
-    lead: "Читатель приходит за новостями, находит урок, а потом повод торговать с дисциплиной. Каждый бренд приводит людей в следующий.",
+    title: "Одна аудитория, два шага",
+    lead: "Читатель приходит за новостями, находит урок, а потом возвращается читать рынок другими глазами. Каждый бренд приводит людей в другой.",
     links: [
       { from: "Freekonomist", to: "Brainax", text: "Кто хочет разобраться глубже, получает бесплатные уроки Brainax по трейдингу и ИИ." },
-      { from: "Brainax", to: "Perpetuas Club", text: "Звёзды за уроки превращаются в баллы и призы Perpetuas Club." },
-      { from: "Perpetuas Club", to: "Freekonomist", text: "Данные клуба питают публичный рейтинг трейдинг-блогеров на Freekonomist." },
+      { from: "Brainax", to: "Freekonomist", text: "После урока Freekonomist каждый день простыми словами держит студента в курсе рынка." },
     ],
   },
   how: {
@@ -207,7 +196,7 @@ export const ru: Content = {
     title: "Два направления",
     lead: "Мы начали с онлайна, где бренд за год доходит до миллионов людей. Следующие — физические продукты.",
     items: [
-      { id: "online", name: "Онлайн-продукты", status: "3 бренда работают", text: "Медиа, обучение и финтех для людей, которые хотят понимать деньги.", soon: false },
+      { id: "online", name: "Онлайн-продукты", status: "2 бренда работают", text: "Медиа и обучение для людей, которые хотят понимать деньги.", soon: false },
       { id: "physical", name: "Физические продукты", status: "Скоро", text: "Товары для той же аудитории, по тому же сценарию и с тем же сообществом.", soon: true },
     ],
   },
@@ -222,7 +211,7 @@ export const ru: Content = {
   },
   office: { title: "Где мы", city: "Лондон", mapLabel: "Открыть в Google Maps" },
   scrollHint: "Листайте вниз",
-  liveCount: "3 бренда работают, 1 в пути",
+  liveCount: "2 бренда работают, 1 в пути",
   company: {
     title: "Компания",
     lead: "YOOMP — частная компания, зарегистрированная в Англии и Уэльсе. Ей принадлежат и ею управляются все бренды на этой странице.",
@@ -254,14 +243,6 @@ export const ru: Content = {
       about: "Бесплатная онлайн-академия в формате ленты: уроки по 3 минуты с анимацией, вопросами и баллами. ИИ, вайбкодинг, деньги, трейдинг и безопасность.",
       facts: ["23 курса с нуля", "Первый урок без регистрации", "Серии, баллы и награды"],
       visit: "Открыть brainax.io",
-    },
-    {
-      ...brandBase.perpetuas,
-      role: "Торговать",
-      line: "Клуб на стороне трейдера",
-      about: "Клуб наград для крипто- и Forex-трейдеров. Каждая сделка приносит баллы на USDT и призы. Деньги остаются на бирже самого трейдера.",
-      facts: ["Работает с разными биржами и брокерами", "Вступление бесплатно", "Не хранит деньги участников"],
-      visit: "Открыть perpetuas.io",
     },
   ],
 };
