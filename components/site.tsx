@@ -8,7 +8,6 @@ type Vars = React.CSSProperties & Record<`--${string}`, string>;
 
 // Pixel sizes of the rendered chrome icons in public/3d.
 const SIZE: Record<string, [number, number]> = {
-  "/3d/freekonomist.webp": [580, 720],
   "/3d/brainax.webp": [720, 572],
   "/3d/online.webp": [720, 467],
   "/3d/physical.webp": [720, 681],
@@ -134,39 +133,11 @@ export function Site({ t }: { t: Content }) {
           </ul>
         </section>
 
-        {/* How the brands feed each other */}
-        <section className="section wrap" aria-labelledby="fly-title">
-          <div className="section-head">
-            <p className="kicker">02 · {ru ? "Связка" : "Flywheel"}</p>
-            <h2 id="fly-title" className="chrome-text">
-              {t.flywheel.title}
-            </h2>
-            <p>{t.flywheel.lead}</p>
-          </div>
-          <ol className="fly">
-            {t.flywheel.links.map((l) => {
-              const from = brands.find((b) => b.name === l.from)!;
-              const to = brands.find((b) => b.name === l.to)!;
-              return (
-                <li key={l.from} className="panel">
-                  <p className="fly-route">
-                    <span style={{ "--c": from.color } as Vars}>{from.name}</span>
-                    <svg viewBox="0 0 40 12" aria-hidden>
-                      <path d="M0 6h36M31 1l6 5-6 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <span style={{ "--c": to.color } as Vars}>{to.name}</span>
-                  </p>
-                  <p>{l.text}</p>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
 
         {/* Directions: online now, physical next */}
         <section className="section wrap" aria-labelledby="dir-title">
           <div className="section-head">
-            <p className="kicker">03 · {ru ? "Направления" : "Directions"}</p>
+            <p className="kicker">02 · {ru ? "Направления" : "Directions"}</p>
             <h2 id="dir-title" className="chrome-text">
               {t.directions.title}
             </h2>
@@ -192,7 +163,7 @@ export function Site({ t }: { t: Content }) {
         {/* Process */}
         <section id="how" className="section wrap" aria-labelledby="how-title">
           <div className="section-head">
-            <p className="kicker">04 · {t.nav.how}</p>
+            <p className="kicker">03 · {t.nav.how}</p>
             <h2 id="how-title" className="chrome-text">
               {t.how.title}
             </h2>
@@ -213,7 +184,7 @@ export function Site({ t }: { t: Content }) {
         {/* Vision */}
         <section id="vision" className="section wrap vision" aria-labelledby="vision-title">
           <p className="kicker" id="vision-title">
-            05 · {t.vision.title}
+            04 · {t.vision.title}
           </p>
           <p className="vision-statement chrome-text">{t.vision.statement}</p>
           <ul className="vision-points">
@@ -230,7 +201,7 @@ export function Site({ t }: { t: Content }) {
         <section id="company" className="section wrap" aria-labelledby="company-title">
           <div className="office panel">
             <div>
-              <p className="kicker">06 · {t.office.title}</p>
+              <p className="kicker">05 · {t.office.title}</p>
               <h2 id="company-title" className="city chrome-text">
                 {t.office.city}
               </h2>

@@ -1,10 +1,10 @@
 // All copy for yoomp.com in one place. EN is the main site (UK company), RU mirrors it.
-// Brand facts come from the brands' own sites (brainax.io, freekonomist.com).
+// Brand facts come from the brands' own sites (brainax.io).
 
 export type Locale = "en" | "ru";
 
 export type Brand = {
-  id: "freekonomist" | "brainax";
+  id: "brainax";
   icon: string;
   name: string;
   url: string;
@@ -25,7 +25,6 @@ export type Content = {
   nav: { brands: string; how: string; company: string; contact: string; switchTo: string; switchHref: string; switchLabel: string };
   hero: { title: string; lead: string; primary: string; secondary: string; ladderLabel: string };
   brands: { title: string; lead: string; next: { name: string; status: string; about: string } };
-  flywheel: { title: string; lead: string; links: { from: string; to: string; text: string }[] };
   how: { title: string; steps: { title: string; text: string }[] };
   directions: { title: string; lead: string; items: { id: "online" | "physical"; name: string; status: string; text: string; soon: boolean }[] };
   vision: { title: string; statement: string; points: { title: string; text: string }[] };
@@ -49,7 +48,6 @@ const LEGAL = {
 };
 
 const brandBase = {
-  freekonomist: { id: "freekonomist", icon: "/3d/freekonomist.webp", name: "Freekonomist", url: "https://freekonomist.com", domain: "freekonomist.com", color: "#ffa94d", ink: "#161a2e" },
   brainax: { id: "brainax", icon: "/3d/brainax.webp", name: "Brainax", url: "https://brainax.io", domain: "brainax.io", color: "#f06595", ink: "#161a2e" },
 } as const;
 
@@ -59,7 +57,7 @@ export const en: Content = {
   meta: {
     title: "YOOMP Group — a London venture studio",
     description:
-      "YOOMP builds and runs its own brands: Freekonomist and Brainax. One audience, two steps: understand the market, then learn the skill.",
+      "YOOMP is a London venture studio that builds and runs its own brands. Our first brand is Brainax, a free micro-lesson academy.",
   },
   nav: { brands: "Brands", how: "How we build", company: "Company", contact: "Contact us", switchTo: "RU", switchHref: "/ru", switchLabel: "Русская версия" },
   hero: {
@@ -70,21 +68,13 @@ export const en: Content = {
     ladderLabel: "Our brands, from first read to daily habit",
   },
   brands: {
-    title: "Two brands live. More on the way.",
-    lead: "Each one solves a single problem for people who want to understand money. Together they form a path.",
+    title: "Our first brand is live. More on the way.",
+    lead: "Every brand we build solves one problem for people who want to understand money and technology.",
     next: {
       name: "Physical products",
       status: "In development",
       about: "The next brands leave the screen: goods for the same audience, built with the same playbook.",
     },
-  },
-  flywheel: {
-    title: "One audience, two steps",
-    lead: "A reader who starts with the news finds a lesson, then comes back to read the market with new eyes. Each brand sends people to the other.",
-    links: [
-      { from: "Freekonomist", to: "Brainax", text: "Readers who want to go deeper get free Brainax lessons on trading and AI." },
-      { from: "Brainax", to: "Freekonomist", text: "After a lesson, Freekonomist keeps students on top of the market every day in plain words." },
-    ],
   },
   how: {
     title: "How we build a brand",
@@ -99,7 +89,7 @@ export const en: Content = {
     title: "Two directions",
     lead: "We started online, where a brand can reach millions in a year. Physical products are next.",
     items: [
-      { id: "online", name: "Online products", status: "2 brands live", text: "Media and education for people who want to understand money.", soon: false },
+      { id: "online", name: "Online products", status: "1 brand live", text: "Education for people who want to understand AI, money and trading.", soon: false },
       { id: "physical", name: "Physical products", status: "Coming soon", text: "Goods for the same audience, launched with the same playbook and the same community.", soon: true },
     ],
   },
@@ -114,7 +104,7 @@ export const en: Content = {
   },
   office: { title: "Where we are", city: "London", mapLabel: "Open in Google Maps" },
   scrollHint: "Scroll to explore",
-  liveCount: "2 brands live, 1 coming",
+  liveCount: "1 brand live, more coming",
   company: {
     title: "The company",
     lead: "YOOMP is a private company registered in England and Wales. It owns and operates every brand on this page.",
@@ -132,14 +122,6 @@ export const en: Content = {
   footer: { rights: "All rights reserved." },
   brandList: [
     {
-      ...brandBase.freekonomist,
-      role: "Read",
-      line: "The market in 30 seconds",
-      about: "Live prices and the day's three key events, from the Fed to your wallet, in plain words. What happened, why, and where it leads.",
-      facts: ["Free daily market brief", "Crypto, stocks, gold, oil and the dollar", "Six languages"],
-      visit: "Visit freekonomist.com",
-    },
-    {
       ...brandBase.brainax,
       role: "Learn",
       line: "10 minutes instead of the feed",
@@ -156,7 +138,7 @@ export const ru: Content = {
   meta: {
     title: "YOOMP Group — венчурная студия из Лондона",
     description:
-      "YOOMP создаёт и ведёт собственные бренды: Freekonomist и Brainax. Одна аудитория, два шага: понять рынок, а потом научиться.",
+      "YOOMP — венчурная студия из Лондона, которая создаёт и ведёт собственные бренды. Первый бренд — Brainax, бесплатная академия микроуроков.",
   },
   nav: { brands: "Бренды", how: "Как строим", company: "Компания", contact: "Написать нам", switchTo: "EN", switchHref: "/", switchLabel: "English version" },
   hero: {
@@ -167,21 +149,13 @@ export const ru: Content = {
     ladderLabel: "Наши бренды: от первого прочтения до ежедневной привычки",
   },
   brands: {
-    title: "Два бренда работают. Следующие в пути.",
-    lead: "Каждый решает одну задачу для людей, которые хотят понимать деньги. Вместе они складываются в путь.",
+    title: "Первый бренд уже работает. Следующие в пути.",
+    lead: "Каждый наш бренд решает одну задачу для людей, которые хотят понимать деньги и технологии.",
     next: {
       name: "Физические продукты",
       status: "В разработке",
       about: "Следующие бренды выходят за пределы экрана: товары для той же аудитории по тому же сценарию.",
     },
-  },
-  flywheel: {
-    title: "Одна аудитория, два шага",
-    lead: "Читатель приходит за новостями, находит урок, а потом возвращается читать рынок другими глазами. Каждый бренд приводит людей в другой.",
-    links: [
-      { from: "Freekonomist", to: "Brainax", text: "Кто хочет разобраться глубже, получает бесплатные уроки Brainax по трейдингу и ИИ." },
-      { from: "Brainax", to: "Freekonomist", text: "После урока Freekonomist каждый день простыми словами держит студента в курсе рынка." },
-    ],
   },
   how: {
     title: "Как мы строим бренд",
@@ -196,7 +170,7 @@ export const ru: Content = {
     title: "Два направления",
     lead: "Мы начали с онлайна, где бренд за год доходит до миллионов людей. Следующие — физические продукты.",
     items: [
-      { id: "online", name: "Онлайн-продукты", status: "2 бренда работают", text: "Медиа и обучение для людей, которые хотят понимать деньги.", soon: false },
+      { id: "online", name: "Онлайн-продукты", status: "1 бренд работает", text: "Обучение для тех, кто хочет разбираться в ИИ, деньгах и трейдинге.", soon: false },
       { id: "physical", name: "Физические продукты", status: "Скоро", text: "Товары для той же аудитории, по тому же сценарию и с тем же сообществом.", soon: true },
     ],
   },
@@ -211,7 +185,7 @@ export const ru: Content = {
   },
   office: { title: "Где мы", city: "Лондон", mapLabel: "Открыть в Google Maps" },
   scrollHint: "Листайте вниз",
-  liveCount: "2 бренда работают, 1 в пути",
+  liveCount: "1 бренд работает, следующие в пути",
   company: {
     title: "Компания",
     lead: "YOOMP — частная компания, зарегистрированная в Англии и Уэльсе. Ей принадлежат и ею управляются все бренды на этой странице.",
@@ -228,14 +202,6 @@ export const ru: Content = {
   },
   footer: { rights: "Все права защищены." },
   brandList: [
-    {
-      ...brandBase.freekonomist,
-      role: "Понять",
-      line: "Рынок за 30 секунд",
-      about: "Живые цены и три главных события дня, от ФРС до твоего кошелька, простыми словами. Что случилось, почему и к чему ведёт.",
-      facts: ["Бесплатный ежедневный обзор", "Крипта, акции, золото, нефть и доллар", "Шесть языков"],
-      visit: "Открыть freekonomist.com",
-    },
     {
       ...brandBase.brainax,
       role: "Научиться",
